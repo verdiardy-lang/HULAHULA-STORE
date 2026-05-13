@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HULAHULA STORE - Hay Day Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff7ed;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .hawaiian-bg {
+            background-image: url('image_e6b13f.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .brand-title {
+            font-family: 'Lobster', cursive;
+            color: #be185d; /* Pink Hibiscus */
+            text-shadow: 3px 3px 0px #fdf2f8, 6px 6px 15px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+
+        .sub-title {
+            font-family: 'Pacifico', cursive;
+            color: #15803d; /* Jungle Green */
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            border-color: #fbbf24;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .aloha-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
+        }
+
+        .category-pill {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .hula-btn {
+            background: linear-gradient(to right, #059669, #10b981);
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+
+        .hula-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            z-index: 100;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+
+        .cart-panel.active {
+            right: 0;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #f1f5f9;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-tag-btn {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .price-tag-btn:hover {
+            transform: scale(1.05);
+            filter: saturate(1.5);
+        }
+
+        /* Custom scrollbar for Hawaiian feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fef3c7; }
+        ::-webkit-scrollbar-thumb { background: #fbbf24; border-radius: 10px; }
+
+        .ai-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 40;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .ai-panel {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            max-width: calc(100vw - 60px);
+            max-height: 500px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .chat-bubble {
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .chat-ai {
+            background: white;
+            color: #1e293b;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chat-user {
+            background: #be185d;
+            color: white;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Flowers (Hawaii Style) -->
+    <div class="aloha-decoration text-4xl" style="top: 10%; left: 5%;">🌺</div>
+    <div class="aloha-decoration text-5xl" style="top: 20%; right: 8%; animation-delay: 1s;">🌴</div>
+    <div class="aloha-decoration text-4xl" style="bottom: 15%; left: 7%; animation-delay: 2s;">🐚</div>
+    <div class="aloha-decoration text-5xl" style="bottom: 10%; right: 5%; animation-delay: 1.5s;">🍍</div>
+
+    <div id="cart-panel" class="cart-panel flex flex-col">
+        <div class="p-6 bg-amber-900 text-white flex justify-between items-center">
+            <h2 class="font-black text-xl flex items-center gap-2">🛒 KERANJANG ALOHA</h2>
+            <button onclick="toggleCart()" class="text-2xl">&times;</button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-2">
+            <!-- Items will appear here -->
+            <div class="text-center py-20 text-gray-400">
+                <span class="text-5xl block mb-2">🏝️</span>
+                <p>Keranjangmu masih kosong...</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-amber-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-bold text-amber-900">Total Harga:</span>
+                <span id="cart-total" class="text-2xl font-black text-pink-600">Rp 0</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-2xl font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all">
+                <span>💬</span> PESAN VIA WHATSAPP
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <button onclick="toggleCart()" class="fixed bottom-32 right-30 z-40 bg-amber-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all mr-[-2px]" style="right: 30px;">
+        <span class="text-2xl">🛒</span>
+        <div id="cart-count" class="cart-badge hidden">0</div>
+    </button>
+
+    <div id="ai-assistant-panel" class="ai-panel glass-card overflow-hidden flex shadow-2xl border-2 border-pink-200">
+        <div class="bg-gradient-to-r from-pink-600 to-amber-500 p-4 text-white flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🦜</span>
+                <div>
+                    <h4 class="font-black text-sm uppercase leading-none">Hula Assistant</h4>
+                    <span class="text-[10px] opacity-80 font-bold">POWERED BY GEMINI AI</span>
+                </div>
+            </div>
+            <button onclick="toggleAIPanel()" class="hover:bg-white/20 rounded-full p-1 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        
+        <div id="chat-history" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2 bg-amber-50/30">
+            <div class="chat-bubble chat-ai">
+                Aloha! Saya asisten Hulahula. Kamu mau pesan borongan atau butuh strategi Derby hari ini? 🌴
+            </div>
+        </div>
+
+        <div class="p-3 border-t bg-white">
+            <div class="flex gap-2 mb-2 flex-wrap">
+                <button onclick="quickAction('Berapa harga 50 Cheese?')" class="text-[10px] bg-amber-100 text-amber-800 px-2 py-1 rounded-full hover:bg-amber-200">Cek Harga Bulk 🧀</button>
+                <button onclick="quickAction('Bahan untuk 10 Lemon Curd?')" class="text-[10px] bg-pink-100 text-pink-800 px-2 py-1 rounded-full hover:bg-pink-200">Resep & Biaya 🍋</button>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" id="ai-input" placeholder="Tanya sesuatu..." class="flex-1 border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <button onclick="sendMessage()" id="send-btn" class="bg-pink-600 text-white p-2 rounded-xl hover:bg-pink-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="toggleAIPanel()" class="ai-fab bg-pink-600 hover:bg-pink-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all">
+        <span class="text-3xl">🦜</span>
+    </button>
+
+    <div class="hawaiian-bg">
+        <div class="max-w-6xl mx-auto">
+            
+            <header class="text-center mb-12">
+                <div class="inline-block relative">
+                    <p class="sub-title text-2xl mb-[-10px]">Aloha! Selamat Datang di</p>
+                    <h1 class="brand-title text-6xl md:text-8xl mb-2">HULAHULA STORE</h1>
+                    <div class="h-1 w-full bg-pink-400 rounded-full opacity-30 mt-2"></div>
+                </div>
+                
+                <p class="text-amber-900 font-bold mt-4 text-lg bg-white/40 inline-block px-6 py-2 rounded-full border border-white/60 backdrop-blur-sm">
+                    🚜 Solusi Cepat Kebutuhan Farm Hay Day Kamu 🌽
+                </p>
+
+                <div class="mt-8">
+                    <button onclick="generateHulaSlogan()" class="hula-btn text-white px-10 py-4 rounded-2xl font-black text-lg flex items-center gap-3 mx-auto">
+                        <span>✨</span> BUAT CAPTION PROMO ALOHA
+                    </button>
+                    <div id="slogan-box" class="hidden mt-4 bg-white/90 p-4 rounded-2xl max-w-xl mx-auto border-l-8 border-pink-500 shadow-xl">
+                        <p id="slogan-text" class="text-pink-900 font-bold italic text-lg"></p>
+                    </div>
+                </div>
+            </header>
+
+            <div id="catalog-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+                <!-- Data populated by JS -->
+            </div>
+
+            <footer class="mt-20 text-center">
+                <div class="bg-white/80 backdrop-blur-md p-8 rounded-3xl border-4 border-dashed border-amber-300 inline-block">
+                    <h2 class="brand-title text-3xl mb-2">HULAHULA STORE</h2>
+                    <p class="text-amber-800 font-bold mb-4">"Bikin Farm Kamu Jadi Juara Derby!"</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <span class="bg-pink-600 text-white px-4 py-2 rounded-lg font-bold">Stok Melimpah 📦</span>
+                        <span class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold">Trusted 100% ✅</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- AI Modal Detail -->
+    <div id="item-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+        <div class="bg-white rounded-[40px] max-w-md w-full p-8 shadow-2xl border-b-[10px] border-pink-500">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-3">
+                    <div id="modal-icon" class="text-5xl"></div>
+                    <div>
+                        <h3 id="modal-name" class="text-3xl font-black text-amber-900 leading-tight"></h3>
+                        <p class="text-pink-500 font-bold uppercase tracking-tighter text-xs">Hulahula Pro Tips</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="bg-gray-100 p-2 rounded-full hover:bg-red-100 text-gray-500 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div id="modal-loading" class="text-center py-12">
+                <div class="inline-block animate-bounce text-4xl mb-2">🍍</div>
+                <p class="text-amber-700 font-bold">Menyiapkan strategi Derby...</p>
+            </div>
+
+            <div id="modal-body" class="hidden space-y-6">
+                <div class="bg-amber-50 p-4 rounded-3xl border-2 border-amber-100">
+                    <p id="modal-desc" class="text-amber-900 leading-relaxed font-medium"></p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-3xl border-2 border-green-100">
+                    <h4 class="font-black text-green-800 text-sm mb-1 uppercase">Saran Penggunaan:</h4>
+                    <p id="modal-tips" class="text-green-700 text-sm"></p>
+                </div>
+                <div id="modal-ref" class="text-[10px] text-gray-400 italic"></div>
+            </div>
+
+            <button onclick="closeModal()" class="w-full mt-6 py-4 bg-amber-900 text-white rounded-2xl font-black uppercase tracking-widest hover:bg-black transition-all">
+                Kembali ke Toko
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const productList = [
+            { name: "Cream", cat: "Dairy", icon: "🥛", price: ["100 = 800", "500 = 3000"] },
+            { name: "Butter", cat: "Dairy", icon: "🧈", price: ["100 = 900", "500 = 4000"] },
+            { name: "Cheese", cat: "Dairy", icon: "🧀", price: ["100 = 1200", "500 = 5500"] },
+            { name: "Brown Sugar", cat: "Bahan", icon: "📦", price: ["100 = 800", "500 = 3000"] },
+            { name: "White Sugar", cat: "Bahan", icon: "🍚", price: ["100 = 900", "500 = 4000"] },
+            { name: "Syrup", cat: "Bahan", icon: "🍯", price: ["100 = 1200", "500 = 5500"] },
+            { name: "Bacon", cat: "Daging", icon: "🥓", price: ["100 = 900", "1000 = 4500"] },
+            { name: "Sekop", cat: "Alat", icon: "⛏️", price: ["100 = 900", "1000 = 3500"] },
+            { name: "Saw", cat: "Alat", icon: "🪚", price: ["100 = 900", "1000 = 3500"] },
+            { name: "Axe", cat: "Alat", icon: "🪓", price: ["100 = 900", "1000 = 3500"] },
+            { name: "Fresh Pasta", cat: "Karbo", icon: "🍝", price: ["100 = 900", "500 = 4000"] },
+            { name: "Rice Noodles", cat: "Karbo", icon: "🍜", price: ["100 = 900", "500 = 4000"] },
+            { name: "Cookies", cat: "Snack", icon: "🍪", price: ["100 = 1200", "500 = 5500"] },
+            { name: "Potato Bread", cat: "Snack", icon: "🍞", price: ["100 = 1200", "500 = 5500"] },
+            { name: "Caramel Apple", cat: "Dessert", icon: "🍎", price: ["50 = 1000"] },
+            { name: "Toffee", cat: "Snack", icon: "🍬", price: ["50 = 1000"] },
+            { name: "Vanilla Ice Cream", cat: "Dessert", icon: "🍦", price: ["100 = 1300", "500 = 7000"] },
+            { name: "Roasted Tomatoes", cat: "Vegetable", icon: "🍅", price: ["100 = 1000"] },
+            { name: "Cream Cake", cat: "Cake", icon: "🎂", price: ["100 = 1200"] },
+            { name: "Plain Donut", cat: "Bakery", icon: "🍩", price: ["100 = 1300", "500 = 5500"] },
+            { name: "Plain Yogurt", cat: "Dairy", icon: "🍦", price: ["50 = 1000"] },
+            { name: "Soy Sauce", cat: "Sauce", icon: "🍶", price: ["100 = 2300"] },
+            { name: "Olive Oil", cat: "Oil", icon: "🍾", price: ["100 = 2300"] },
+            { name: "Lemon Curd", cat: "Spread", icon: "🍋", price: ["100 = 2300"] },
+            { name: "Tomato Sauce", cat: "Sauce", icon: "🥫", price: ["100 = 2300"] },
+            { name: "Salsa", cat: "Sauce", icon: "🥣", price: ["100 = 2300"] },
+            { name: "Poker", cat: "Other", icon: "🌿", price: ["120 = 1000"] },
+            { name: "Fish", cat: "Laut", icon: "🐟", price: ["100 = 2300"] },
+            { name: "Duck Feather", cat: "Bahan", icon: "🪶", price: ["100 = 2300"] },
+            { name: "Lobster", cat: "Laut", icon: "🦞", price: ["100 = 2300"] },
+            { name: "Honey", cat: "Bahan", icon: "🍯", price: ["100 = 1300"] },
+            { name: "Beeswax", cat: "Bahan", icon: "🕯️", price: ["100 = 2300"] }
+        ];
+
+        let cart = [];
+        const WA_NUMBER = "62895604348211";
+
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('active');
+        }
+
+        function addToCart(productName, icon, priceStr) {
+            const parts = priceStr.split('=');
+            const qtyStr = parts[0].trim();
+            const priceVal = parseInt(parts[1].replace(/\D/g, ''));
+            
+            const existing = cart.find(i => i.name === productName && i.package === qtyStr);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: Date.now().toString(),
+                    name: productName,
+                    icon: icon,
+                    package: qtyStr,
+                    price: priceVal,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            
+            // Visual feedback
+            const toast = document.createElement('div');
+            toast.className = "fixed top-10 left-1/2 -translate-x-1/2 bg-green-600 text-white px-6 py-2 rounded-full shadow-2xl z-[1000] font-bold animate-bounce";
+            toast.innerText = `✅ ${qtyStr} ${productName} ditambahkan!`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const countEl = document.getElementById('cart-count');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-20 text-gray-400">
+                        <span class="text-5xl block mb-2">🏝️</span>
+                        <p>Keranjangmu masih kosong...</p>
+                    </div>`;
+                totalEl.innerText = "Rp 0";
+                countEl.classList.add('hidden');
+                return;
+            }
+
+            countEl.classList.remove('hidden');
+            countEl.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                html += `
+                    <div class="cart-item bg-white rounded-2xl shadow-sm mb-2 border border-amber-100">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">${item.icon}</span>
+                            <div>
+                                <h4 class="font-bold text-amber-900 text-sm">${item.name}</h4>
+                                <p class="text-[10px] text-amber-600 font-bold uppercase">Paket ${item.package}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-black text-pink-600">Rp ${subtotal.toLocaleString()}</div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-[10px] font-bold">x${item.quantity}</span>
+                                <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalEl.innerText = `Rp ${total.toLocaleString()}`;
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            let message = "🏝️ *HALO HULAHULA STORE!* 🏝️\nAloha! Saya ingin memesan item Hay Day:\n\n";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                message += `${index + 1}. *${item.name}* (Paket ${item.package}) x${item.quantity} = _Rp ${subtotal.toLocaleString()}_\n`;
+            });
+
+            message += `\n💰 *TOTAL HARGA: Rp ${total.toLocaleString()}*\n`;
+            message += `\nMohon rincian pembayarannya ya Mahalo! 🌺`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodedMessage}`, '_blank');
+        }
+
+        // UPGRADED MODEL: Using Gemini 3 Flash Preview
+        const apiKey = ""; 
+        const modelName = "gemini-3-flash-preview";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+
+        async function fetchGemini(prompt, system, search = false) {
+            const body = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: system }] }
+            };
+            if (search) body.tools = [{ google_search: {} }];
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await response.json();
+                
+                // Handling potential API response structure variations
+                const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, Hulahula Spirit sedang istirahat. Coba lagi ya!";
+                const sources = data.candidates?.[0]?.groundingMetadata?.groundingAttributions?.map(a => a.web?.title).filter(Boolean) || [];
+                
+                return { text, sources };
+            } catch (error) { 
+                console.error("AI Error:", error);
+                return { text: "Ups, sinyal di pantai sedang buruk. 🌊", sources: [] }; 
+            }
+        }
+
+        function toggleAIPanel() {
+            const panel = document.getElementById('ai-assistant-panel');
+            panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function addChatMessage(role, text) {
+            const history = document.getElementById('chat-history');
+            const div = document.createElement('div');
+            div.className = `chat-bubble ${role === 'user' ? 'chat-user' : 'chat-ai'}`;
+            div.innerText = text;
+            history.appendChild(div);
+            history.scrollTop = history.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('ai-input');
+            const btn = document.getElementById('send-btn');
+            const query = input.value.trim();
+            
+            if (!query) return;
+
+            addChatMessage('user', query);
+            input.value = '';
+            btn.disabled = true;
+
+            const systemPrompt = `Kamu adalah asisten toko 'HULAHULA STORE' di game Hay Day. 
+            Daftar harga kami (100 item): Cream 800, Butter 900, Cheese 1200, Brown Sugar 800, White Sugar 900, Bacon 900, Alat (Axe/Saw/Shovel) 900.
+            Tugasmu:
+            1. Hitung total biaya jika user tanya harga bulk.
+            2. Jika user tanya resep (misal: Lemon Curd), berikan bahan apa saja yang mereka perlu beli dari kita dan total harganya.
+            3. Gunakan gaya bicara santai, ceria, ala orang Hawaii (Aloha, Mahalo).
+            4. Singkat dan jelas.`;
+
+            const res = await fetchGemini(query, systemPrompt);
+            addChatMessage('ai', res.text);
+            btn.disabled = false;
+        }
+
+        function quickAction(text) {
+            document.getElementById('ai-input').value = text;
+            sendMessage();
+        }
+
+        // Handle enter key
+        document.getElementById('ai-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = productList.map(item => `
+                <div class="glass-card p-4 flex flex-col items-center text-center">
+                    <div class="flex justify-between w-full mb-2">
+                        <span class="category-pill">${item.cat}</span>
+                        <button onclick="openItemDetail('${item.name}')" class="text-amber-400 hover:text-amber-600">
+                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </button>
+                    </div>
+                    <div class="text-5xl my-4 drop-shadow-md">${item.icon}</div>
+                    <h3 class="font-black text-amber-950 uppercase text-xs tracking-wider mb-3 h-8 flex items-center">${item.name}</h3>
+                    <div class="space-y-1 w-full">
+                        ${item.price.map(p => `
+                            <div onclick="addToCart('${item.name}', '${item.icon}', '${p}')" class="price-tag price-tag-btn flex justify-between items-center group">
+                                <span>${p.split('=')[0]}</span>
+                                <span class="bg-white/20 px-2 rounded-lg font-black">🛒</span>
+                                <span>${p.split('=')[1]}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function generateHulaSlogan() {
+            const btn = event.currentTarget;
+            btn.disabled = true;
+            const box = document.getElementById('slogan-box');
+            const text = document.getElementById('slogan-text');
+            
+            box.classList.remove('hidden');
+            text.innerText = "🌺 Menenun kata-kata Aloha...";
+
+            const res = await fetchGemini(
+                "Buat 1 slogan promosi pendek yang lucu dan menarik untuk toko item Hay Day bernama 'HULAHULA STORE'. Gunakan istilah Hawaii (seperti Aloha, Mahalo) dan istilah Hay Day (seperti Derby, Gudang).",
+                "Marketing kreatif HULAHULA STORE yang ceria."
+            );
+            text.innerText = res.text.trim();
+            btn.disabled = false;
+        }
+
+        async function openItemDetail(itemName) {
+            const item = productList.find(i => i.name === itemName);
+            const modal = document.getElementById('item-modal');
+            const loader = document.getElementById('modal-loading');
+            const body = document.getElementById('modal-body');
+
+            document.getElementById('modal-icon').innerText = item.icon;
+            document.getElementById('modal-name').innerText = item.name;
+            
+            modal.classList.remove('hidden');
+            loader.classList.remove('hidden');
+            body.classList.add('hidden');
+
+            const res = await fetchGemini(
+                `Jelaskan manfaat item '${item.name}' di Hay Day dan berikan tips pro cara tercepat mengumpulkan item ini atau menggunakannya untuk menang Derby.`,
+                "Pakar Hay Day Hawaii dari HULAHULA STORE. Berikan 2 paragraf singkat.",
+                true
+            );
+
+            const parts = res.text.split('\n\n');
+            document.getElementById('modal-desc').innerText = parts[0] || "Item penting untuk pertumbuhan farm Anda!";
+            document.getElementById('modal-tips').innerText = parts[1] || "Gunakan untuk mempercepat pesanan kapal.";
+            document.getElementById('modal-ref').innerText = res.sources.length ? "Sumber: " + res.sources.slice(0, 2).join(', ') : "";
+
+            loader.classList.add('hidden');
+            body.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('item-modal').classList.add('hidden');
+        }
+
+        window.onload = renderCatalog;
+    </script>
+</body>
+</html>
